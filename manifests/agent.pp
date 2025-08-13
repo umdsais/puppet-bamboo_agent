@@ -51,20 +51,17 @@
 # "somehost-1".
 #
 define bamboo_agent::agent(
-  $id           = $title,
-  $home         = "${bamboo_agent::install_dir}/agent${title}-home",
-  $wrapper_conf_properties = {},
-  $manage_capabilities     = false,
-  $capabilities            = {},
-  $expand_id_macros        = true,
-  $private_tmp_dir         = false,
-  $private_tmp_cleanup_age = '10d',
-  $refresh_service         = false,
-  $description             = $title,
+  String $id                                = $title,
+  Stdlib::Absolutepath $home                = "${bamboo_agent::install_dir}/agent${title}-home",
+  Hash $wrapper_conf_properties             = {},
+  Boolean $manage_capabilities              = false,
+  Hash $capabilities                        = {},
+  Boolean $expand_id_macros                 = true,
+  Boolean $private_tmp_dir                  = false,
+  String $private_tmp_cleanup_age           = '10d',
+  Boolean $refresh_service                  = false,
+  String $description                       = $title,
 ){
-
-  validate_hash($wrapper_conf_properties)
-  validate_hash($capabilities)
 
   if $id !~ /\A[-\w]+\z/ {
     fail("${id} is not a valid agent id")

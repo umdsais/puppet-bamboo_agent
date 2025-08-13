@@ -83,33 +83,33 @@
 # }
 #
 class bamboo_agent(
-  $server_url      = 'UNSET',
+  String $server_url                        = 'UNSET',
 
-  $agents         = [1],
-  $agent_defaults = {},
-  $install_dir    = '/usr/local/bamboo',
+  Variant[Array, Hash, String, Integer] $agents = [1],
+  Hash $agent_defaults                      = {},
+  Stdlib::Absolutepath $install_dir         = '/usr/local/bamboo',
 
-  $user_name      = 'bamboo',
-  $manage_user    = true,
-  $user_options   = {
+  String $user_name                         = 'bamboo',
+  Boolean $manage_user                      = true,
+  Hash $user_options                        = {
     'shell' => '/bin/bash',
   },
 
-  $java_classname = 'java',
-  $java_command   = 'java',
+  String $java_classname                    = 'java',
+  String $java_command                      = 'java',
 
-  $default_capabilities = {},
+  Hash $default_capabilities                = {},
 
   # Deprecated! Please use $server_url instead.
-  $server          = 'UNSET',
-  $server_port     = 8085,
-  $server_protocol = 'http',
+  String $server                            = 'UNSET',
+  Integer $server_port                      = 8085,
+  String $server_protocol                   = 'http',
 ){
 
   $user_group = pick($user_options['group'],$user_name)
 
-  # Workaround for http://projects.puppetlabs.com/issues/16178
-  $real_manage_user = str2bool("${manage_user}")
+  # No longer need str2bool conversion since manage_user is now properly typed as Boolean
+  $real_manage_user = $manage_user
 
   if $real_manage_user {
     create_resources('r9util::system_user',
